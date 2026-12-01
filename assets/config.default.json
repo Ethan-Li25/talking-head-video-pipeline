@@ -1,0 +1,165 @@
+{
+  "_comment": "口播流水线默认规则（技能级）。本文件不含任何具体视频内容，全部是结构与数值默认值。改这一份 → 所有新工程继承；改单条 → 改 <project>/config.json。参数含义见 references/rules.md",
+  "_must_edit": "cover.* 与 layout.scenes[].label 是文案位，新建工程后必须按本条视频改写；caption.keywords / caption.hard_fix 默认为空，按需填写；template.tpl 的 CONTENT 区块必须改写；要用图形素材层则填 graphics.items 后再 enabled:true",
+  "input": {
+    "video": "",
+    "script": ""
+  },
+  "asr": {
+    "model": "large-v3",
+    "script_mode_model": "small",
+    "device": "cpu",
+    "compute_type": "int8",
+    "cpu_threads": 8,
+    "language": "zh",
+    "beam_size": 5,
+    "vad_min_silence_ms": 300,
+    "initial_prompt": "以下是一段中文口播视频的普通话内容，请使用简体中文和标准标点。",
+    "offline": true,
+    "cps_fallback": 5.2
+  },
+  "cut": {
+    "enabled": true,
+    "min_pause_ms": 220,
+    "silence_db": -35,
+    "keep_pad": 0.04,
+    "drop_ranges": [],
+    "max_total_ratio": 0.25,
+    "min_clip_s": 1.2
+  },
+  "caption": {
+    "max_chars": 17,
+    "merge_max": 19,
+    "min_dur": 0.45,
+    "soft_words": "的了是在和与把从这那也就都",
+    "hard_fix": {},
+    "keywords": [],
+    "numbers_highlight": true,
+    "chars_stagger": 0.016
+  },
+  "audio": {
+    "target_lufs": -14,
+    "true_peak": -1.2,
+    "limiter_limit": 0.87,
+    "sample_rate": 48000,
+    "bitrate": "256k",
+    "bed_duration": 62.0,
+    "sfx": {
+      "bed": 0.32,
+      "whoosh": 0.58,
+      "impact": 0.22,
+      "tick": 0.24,
+      "pop": 0.3,
+      "riser": 0.3
+    },
+    "sfx_trim_db": {
+      "whoosh": -10,
+      "impact": -9,
+      "tick": -13,
+      "pop": -10,
+      "riser": -12,
+      "bed": -15
+    }
+  },
+  "layout": {
+    "caption_bottom": 0.137,
+    "asset_max_bottom": 0.8,
+    "radius_default": 44,
+    "window_shadow_layers": 3,
+    "sheen": true,
+    "scene_time_mode": "ratio",
+    "_scene_time_mode": "ratio = scenes[].t 为占总时长比例（默认，换素材不用改）；abs = 成片绝对秒数（需与剪点严格对齐时用）",
+    "scenes": [
+      {
+        "t": 0.0,
+        "l": 0.0,
+        "top": 0.0,
+        "w": 1.0,
+        "h": 1.0,
+        "radius": 0,
+        "label": "开场"
+      },
+      {
+        "t": 0.1326,
+        "l": 0.083,
+        "top": 0.083,
+        "w": 0.833,
+        "h": 0.5,
+        "radius": 44,
+        "label": "铺垫"
+      },
+      {
+        "t": 0.2337,
+        "l": 0.083,
+        "top": 0.323,
+        "w": 0.833,
+        "h": 0.417,
+        "radius": 44,
+        "label": "展开"
+      },
+      {
+        "t": 0.3307,
+        "l": 0.056,
+        "top": 0.135,
+        "w": 0.63,
+        "h": 0.469,
+        "radius": 40,
+        "label": "方法"
+      },
+      {
+        "t": 0.4863,
+        "l": 0.083,
+        "top": 0.323,
+        "w": 0.833,
+        "h": 0.417,
+        "radius": 44,
+        "label": "细节"
+      },
+      {
+        "t": 0.7276,
+        "l": 0.176,
+        "top": 0.198,
+        "w": 0.648,
+        "h": 0.365,
+        "radius": 350,
+        "label": "收尾"
+      }
+    ]
+  },
+  "graphics": {
+    "_doc": "图形素材层。enabled=false 时不注入任何素材（默认，最安全）。要开：把 enabled 改 true，并在 items 里逐个填出场时间（in/out），mode=ratio 按成片比例、abs 按绝对秒数；不用的素材给 remove:true。素材图形本体在 scripts/assets-library.html 里改。",
+    "enabled": false,
+    "library": "assets-library.html",
+    "max_per_scene": 2,
+    "enter_ease": "back.out(1.7)",
+    "enter_duration": 0.52,
+    "data_viz": true,
+    "items": []
+  },
+  "style": "green-night",
+  "size": "1080x1920",
+  "video": {
+    "fps": 30,
+    "crf": 19
+  },
+  "cover": {
+    "enabled": true,
+    "source_time": 2.6,
+    "hold_frames": 27,
+    "chip": "标题锚点（小标）",
+    "title": "主标题第一行<br />主标题第二行",
+    "sub": "一句话价值点",
+    "brand": "账号名 / 栏目名"
+  },
+  "export": {
+    "_doc": "tags 填这条视频的垂类话题（3~5 个），会与平台通用标签、caption.keywords 前 4 个合并去重",
+    "tags": [],
+    "platforms": [
+      "douyin"
+    ],
+    "naming": "{idx}_{stage}_{title}_{dur}s",
+    "upload": {
+      "enabled": false
+    }
+  }
+}

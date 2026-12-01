@@ -1,0 +1,7 @@
+{
+  "name": "paper-white",
+  "label": "米白纸感（预留，需回归）",
+  "verified": false,
+  "notes": "浅底 + 深墨字 + 砖红强调。启用前必须做对比度检查与 6 场景抽帧回归。",
+  "css": "html,body{background:#F3EFE6} .bg{opacity:.35;filter:grayscale(1) contrast(.8)} .bg-tint{background:radial-gradient(120% 75% at 50% 0%, rgba(255,252,245,.72) 0%, rgba(243,239,230,.86) 48%, rgba(233,227,214,.96) 100%)} .grid{opacity:.5;background-image:linear-gradient(rgba(120,90,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,90,60,.07) 1px,transparent 1px)} .glow{background:radial-gradient(circle, rgba(180,90,50,.10) 0%, rgba(180,90,50,.03) 42%, transparent 72%)} .cap{color:#20242B;text-shadow:0 2px 10px rgba(255,255,255,.9), 0 0 3px rgba(255,255,255,.95)} .cap .hl,.num .pct{color:#B4482A} .kicker{color:#2E6B52;background:rgba(255,252,245,.82);border-color:rgba(46,107,82,.25)} .kicker b{color:#B4482A} .side-item{color:#3B434E;border-left-color:#2E6B52} .list-item{color:#2A3038} .list-dot{background:#B4482A;box-shadow:0 0 16px rgba(180,72,42,.45)} .tag{background:rgba(180,72,42,.10);border-color:rgba(180,72,42,.55);color:#8E3A22;box-shadow:0 10px 30px rgba(180,72,42,.12)} .fx-label{color:#4A545F} .ring-txt{color:#20242B} .ring-sub{color:#6C7783} .bar-head b{color:#B4482A} .bar-head span{color:#3B434E} .bar-foot{color:#6C7783} .bar-track{background:rgba(32,36,43,.10)} .sweep{background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,240,215,.55) 46%, rgba(255,255,255,0) 100%)}"
+}

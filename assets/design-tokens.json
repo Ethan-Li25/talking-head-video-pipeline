@@ -1,0 +1,56 @@
+{
+  "_comment": "设计令牌（只读参考）。改风格请改 assets/styles/*.json，不要直接改这里。",
+  "canvas": { "design_w": 1080, "design_h": 1920, "fps": 30 },
+  "color": {
+    "bg": "#06090D",
+    "accent": "#5BE49B",
+    "accent_soft": "#9BE87F",
+    "accent2": "#FFB84D",
+    "accent2_text": "#FFC55C",
+    "text": "#FFFFFF",
+    "text_dim": "#8FA8B8",
+    "text_dim2": "#C9D8E6",
+    "label": "#9FD9BC"
+  },
+  "gradient": {
+    "progress_bar": "linear-gradient(90deg, #5BE49B 0%, #9BE87F 55%, #FFB84D 100%)",
+    "rule": "linear-gradient(90deg, #5BE49B, #FFB84D)",
+    "sweep": "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(198,255,224,0.34) 46%, rgba(255,255,255,0) 100%)"
+  },
+  "type": {
+    "caption": { "size": 54, "weight": 700, "line_height": 1.42 },
+    "kicker": { "size": 34, "weight": 400, "letter_spacing": 6 },
+    "list": { "size": 56, "weight": 700 },
+    "side": { "size": 42, "weight": 400, "line_height": 1.35 },
+    "tag": { "size": 42, "weight": 800 },
+    "ring_number": { "size": 104, "weight": 800 },
+    "bar_number": { "size": 86, "weight": 800 },
+    "fx_label": { "size": 34, "letter_spacing": 5 }
+  },
+  "geometry": {
+    "caption_bottom": 263,
+    "safe_top": 160,
+    "safe_bottom": 1580,
+    "asset_max_bottom": 1536,
+    "radius_default": 44,
+    "radius_circle": 350,
+    "stroke_width": 7,
+    "progress_bar_h": 8
+  },
+  "shadow": {
+    "window": "0 0 0 1px rgba(255,255,255,0.10), 0 10px 30px rgba(0,0,0,0.50), 0 50px 120px rgba(0,0,0,0.72)",
+    "caption": "0 4px 18px rgba(0,0,0,0.9), 0 0 3px rgba(0,0,0,0.95)"
+  },
+  "motion": {
+    "scene_morph": 0.62,
+    "ease_morph": "power3.inOut",
+    "punch_scale": 1.045,
+    "punch_in": 0.10,
+    "punch_out": 0.22,
+    "caption_char": 0.16,
+    "caption_stagger": 0.016,
+    "fx_enter": 0.52,
+    "fx_exit": 0.32,
+    "sweep": 0.62
+  }
+}

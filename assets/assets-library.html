@@ -1,0 +1,117 @@
+      <!-- ==========================================================
+           图形素材层（内联 SVG，确定性动效）
+           ----------------------------------------------------------
+           用法：
+             1. 每个素材是一个 <div class="fx ..." id="xxx"> 块
+             2. 出场/退场时间不要改这里，改 config.json 的 graphics.items：
+                {"id":"fx-ring", "in":0.13, "out":0.24, "mode":"ratio"}
+                （mode=ratio 按成片总时长比例；mode=abs 按成片绝对秒数）
+             3. 不用的素材直接从 items 里 remove，或在这里删掉整块
+             4. 新增素材：复制任一块，改 id 与 SVG 内容即可，
+                模板会自动接管入场/退场，不用改模板 JS
+
+           位置类（选一个，决定贴在哪）：
+             fx-tr 右上   fx-bl 左下   fx-lb 左中偏下
+             fx-center 画面中心（数据可视化用）
+             fx-top 人物窗口正上方（配合窗口化版式）
+             fx-charge 右下角（小尺寸角标）
+             想自定义位置：直接在 style 里写 left/top/width
+
+           内部动效（加属性即生效，不用写 JS）：
+             data-arc="0.62"  环形/圆弧按比例绘制（必须配 stroke-dasharray=周长）
+             data-fill="0.48" 条形/电池按比例生长（自动 left center 原点）
+             data-draw        路径描画（必须配 stroke-dasharray）
+             .loop-item       循环上浮（蒸汽/雾/飘字），次数按素材存活时长自动算
+             什么都不加 → 只有整体入场缩放 + 淡出
+
+           下面的图形都是通用示例，换成你自己的题材即可（图标/插画/表格/截图都行）
+           ========================================================== -->
+
+      <!-- ---------- 示例 1：普通图标（只有入退场，无内部动效） ---------- -->
+      <div class="fx fx-tr" id="fx-icon" data-in="0.00" data-out="0.00">
+        <svg viewBox="0 0 200 200">
+          <!-- 灯泡：换掉这段 path 就是你的图标 -->
+          <circle cx="100" cy="88" r="46" fill="rgba(91,228,155,0.09)"
+                  stroke="#5BE49B" stroke-width="7" />
+          <path d="M78 148h44M86 166h28" stroke="#5BE49B" stroke-width="7"
+                stroke-linecap="round" />
+          <path d="M100 66v44M78 88h44" stroke="#FFB84D" stroke-width="7"
+                stroke-linecap="round" opacity="0.9" />
+        </svg>
+        <div class="fx-label">标签文字</div>
+      </div>
+
+      <!-- ---------- 示例 2：环形数据图（data-arc） ----------
+           r=150 → 周长 C = 2πr = 942.48，stroke-dasharray 必须写这个数
+           data-arc 与屏幕上显示的数字要一致（0.482 ↔ 48.2%） ---------- -->
+      <div class="fx fx-center" id="fx-ring" data-in="0.00" data-out="0.00">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5BE49B" />
+              <stop offset="100%" stop-color="#9BE87F" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="150" fill="none"
+                  stroke="rgba(255,255,255,0.09)" stroke-width="26" />
+          <circle data-arc="0.482" cx="200" cy="200" r="150" fill="none"
+                  stroke="url(#rg)" stroke-width="26" stroke-linecap="round"
+                  transform="rotate(-90 200 200)"
+                  stroke-dasharray="942.48" stroke-dashoffset="942.48" />
+        </svg>
+        <!-- .dp 是小数点用的几何圆点：SimHei 小字号下真句点会被吃成空白 -->
+        <div class="ring-txt">48<span class="dp"></span>2<span class="pct">%</span></div>
+        <div class="ring-sub">图注文字（说明这个比例是什么）</div>
+      </div>
+
+      <!-- ---------- 示例 3：条形数据图（data-fill） ---------- -->
+      <div class="fx fx-bar" id="fx-bar" data-in="0.00" data-out="0.00">
+        <div class="bar-head"><b>48.2%</b><span>说明文字</span></div>
+        <div class="bar-track"><i class="bar-fill" data-fill="0.482"></i></div>
+        <div class="bar-foot">脚注文字（可删）</div>
+      </div>
+
+      <!-- ---------- 示例 4：路径描画（data-draw） ----------
+           stroke-dasharray 写成路径长度（估不准就往大写，多出来的部分不会显示） -->
+      <div class="fx fx-bl" id="fx-check" data-in="0.00" data-out="0.00">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="72" fill="none"
+                  stroke="rgba(91,228,155,0.30)" stroke-width="7" />
+          <path data-draw d="M62 104l26 26 50-58" fill="none"
+                stroke="#5BE49B" stroke-width="12" stroke-linecap="round"
+                stroke-linejoin="round" stroke-dasharray="160" stroke-dashoffset="160" />
+        </svg>
+      </div>
+
+      <!-- ---------- 示例 5：电池/进度条（SVG 里的 data-fill 同样生效） ---------- -->
+      <div class="fx fx-charge" id="fx-charge" data-in="0.00" data-out="0.00">
+        <svg viewBox="0 0 200 200">
+          <rect x="26" y="70" width="126" height="62" rx="14" fill="none"
+                stroke="#5BE49B" stroke-width="7" />
+          <rect x="156" y="90" width="12" height="22" rx="5"
+                fill="#5BE49B" opacity="0.8" />
+          <rect data-fill="0.72" x="36" y="80" width="106" height="42" rx="8"
+                fill="rgba(91,228,155,0.55)" />
+        </svg>
+      </div>
+
+      <!-- ---------- 示例 6：循环动效（.loop-item） ---------- -->
+      <div class="fx fx-top" id="fx-loop" data-in="0.00" data-out="0.00">
+        <svg viewBox="0 0 200 200">
+          <rect x="52" y="86" width="96" height="76" rx="18"
+                fill="rgba(91,228,155,0.09)" stroke="#5BE49B" stroke-width="7" />
+          <g stroke="#FFB84D" stroke-width="6" stroke-linecap="round"
+             fill="none" opacity="0.85">
+            <path class="loop-item" d="M74 68c0-10 12-12 12-22" />
+            <path class="loop-item" d="M100 68c0-10 12-12 12-22" />
+            <path class="loop-item" d="M126 68c0-10 12-12 12-22" />
+          </g>
+        </svg>
+        <div class="fx-label">标签文字</div>
+      </div>
+
+      <!-- ---------- 示例 7：emoji 大字贴片（最省事的一种素材） ----------
+           不用画 SVG，直接放 emoji / 汉字大字，配 .loop-item 让它飘 -->
+      <div class="fx fx-lb" id="fx-emoji" data-in="0.00" data-out="0.00">
+        <div class="loop-item" style="font-size:96px;line-height:1;">💡</div>
+      </div>
